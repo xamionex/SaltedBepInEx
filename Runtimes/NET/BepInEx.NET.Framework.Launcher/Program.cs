@@ -2,6 +2,7 @@ using System;
 using System.Collections.Generic;
 using System.Diagnostics;
 using System.IO;
+using System.Reflection;
 using BepInEx.Logging;
 using BepInEx.NET.Shared;
 using BepInEx.Preloader.Core;
@@ -22,6 +23,22 @@ internal class Program
         Environment.Exit(-1);
     }
 
+    private static string ResolveLauncherPath()
+    {
+        // Under Mono, MainModule.FileName is /usr/bin/mono-sgen, not the launcher exe.
+        // The entry assembly keeps BepInEx rooted in the game folder on Linux.
+        var entryAssemblyPath = Assembly.GetEntryAssembly()?.Location;
+        if (!string.IsNullOrEmpty(entryAssemblyPath))
+            return entryAssemblyPath;
+
+        var mainModulePath = Process.GetCurrentProcess().MainModule?.FileName;
+        if (!string.IsNullOrEmpty(mainModulePath))
+            return mainModulePath;
+
+        return Path.Combine(AppDomain.CurrentDomain.BaseDirectory,
+                            "BepInEx.NET.Framework.Launcher.exe");
+    }
+
     private static void Main(string[] args)
     {
         var silentExceptionLog = $"preloader_{DateTime.Now:yyyyMMdd_HHmmss_fff}.log";
@@ -31,15 +48,13 @@ internal class Program
             string filename;
 
 #if DEBUG
-            filename =
-                Path.Combine(Directory.GetCurrentDirectory(),
-                             Path.GetFileName(Process.GetCurrentProcess().MainModule.FileName));
+            filename = ResolveLauncherPath();
             ResolveDirectories.Add(Path.GetDirectoryName(filename));
 
             // for debugging within VS
             ResolveDirectories.Add(Path.GetDirectoryName(Process.GetCurrentProcess().MainModule.FileName));
 #else
-            filename = Process.GetCurrentProcess().MainModule.FileName;
+            filename = ResolveLauncherPath();
             ResolveDirectories.Add(Path.Combine(Path.GetDirectoryName(filename), "BepInEx", "core"));
 #endif
 
