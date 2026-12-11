@@ -2,8 +2,10 @@
     <PropertyGroup>
         <Description>BepInEx support library for .NET Framework games (x86)</Description>
         <OutputType>Exe</OutputType>
-        <TargetFramework>net40</TargetFramework>
+        <TargetFramework>net45</TargetFramework>
         <AutoGenerateBindingRedirects>true</AutoGenerateBindingRedirects>
+        <GeneratePackageOnBuild>false</GeneratePackageOnBuild>
+        <IsPackable>false</IsPackable>
         <AppendTargetFrameworkToOutputPath>true</AppendTargetFrameworkToOutputPath>
         <PlatformTarget>x86</PlatformTarget>
         <AssemblyName>BepInEx.NET.Framework.Launcher</AssemblyName>

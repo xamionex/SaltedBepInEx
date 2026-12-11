@@ -51,7 +51,7 @@ public class BuildContext : FrostingContext
         new("Unity.IL2CPP", "win-x64"),
         new("Unity.IL2CPP", "linux-x64"),
         new("Unity.IL2CPP", "macos-x64"),
-        new("NET.Framework", "win-x86", "net40", "NET.Framework-x86"),
+        new("NET.Framework", "win-x86", "net45", "NET.Framework-x86"),
         new("NET.Framework", "win-x64", "net40"),
         new("NET.Framework", "win-x64", "net45"),
         new("NET.Framework", "win-x64", "net452"),

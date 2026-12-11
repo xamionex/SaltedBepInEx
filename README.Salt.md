@@ -5,7 +5,7 @@ BepInEx 6 fork for Salt and Sacrifice and Salt and Sanctuary. It is based on ups
 ## Local changes
 
 - `Runtimes/NET/BepInEx.NET.Framework.Launcher`: the main x64 launcher targets net40, net45 and net452. Salt and Sacrifice uses the net45 build.
-- `Runtimes/NET/BepInEx.NET.Framework.Launcher.x86`: the x86 launcher for Salt and Sanctuary. It links the same sources and writes to `bin/NET.Framework-x86/net40`. Salt and Sanctuary must be x86: its game executable and its `CSteamworks.dll`, `steam_api.dll` and `SteamworksNative.dll` are 32-bit. With the x64 launcher the game still runs, but Steamworks cannot load, the game stays offline and SaSTogether waits for Steam.
+- `Runtimes/NET/BepInEx.NET.Framework.Launcher.x86`: the x86 net45 launcher for Salt and Sanctuary. It links the same sources and writes to `bin/NET.Framework-x86/net45`. Salt and Sanctuary must be x86: its game executable and its `CSteamworks.dll`, `steam_api.dll` and `SteamworksNative.dll` are 32-bit. With the x64 launcher the game still runs, but Steamworks cannot load, the game stays offline and SaSTogether waits for Steam.
 - `Runtimes/NET/BepInEx.NET.Framework.Launcher/Program.cs`: resolve the launcher path from the entry assembly under Mono. Without it, `MainModule.FileName` is `/usr/bin/mono-sgen` and BepInEx looks for its core DLLs in `/usr/bin`.
 - `run_bepinex.sh`: Linux launcher helper for Salt and Sanctuary. It uses the Mono runtime embedded in the game's native `Salt` executable and falls back to system Mono only if that host cannot be prepared.
 
@@ -19,11 +19,11 @@ Salt and Sacrifice, x64 net45:
 
 The launcher is written to `bin/NET.Framework/net45/` and the core DLLs sit next to it.
 
-Salt and Sanctuary, x86 net40:
+Salt and Sanctuary, x86 net45:
 
-    dotnet build Runtimes/NET/BepInEx.NET.Framework.Launcher.x86/BepInEx.NET.Framework.Launcher.x86.csproj -c Release -f net40 -p:SolutionDir="$PWD/"
+    dotnet build Runtimes/NET/BepInEx.NET.Framework.Launcher.x86/BepInEx.NET.Framework.Launcher.x86.csproj -c Release -f net45 -p:SolutionDir="$PWD/"
 
-The x86 launcher is written to `bin/NET.Framework-x86/net40/` and is PE32 i386. Copy
+The x86 launcher is written to `bin/NET.Framework-x86/net45/` and is PE32 i386. Copy
 `BepInEx.NET.Framework.Launcher.exe` to the game root, and copy it as `BepInExLauncher.exe`
 too for `run_bepinex.sh`.
 
