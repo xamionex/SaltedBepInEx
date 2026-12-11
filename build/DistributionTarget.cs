@@ -7,6 +7,7 @@ readonly struct DistributionTarget
         DistributionIdentifier = distributionIdentifier;
         RuntimeIdentifier = runtimeIdentifier;
         FrameworkTarget = null;
+        SourceIdentifier = distributionIdentifier;
 
         Os = RuntimeIdentifier.Split('-')[0];
         Arch = RuntimeIdentifier.Split('-')[1];
@@ -15,15 +16,17 @@ readonly struct DistributionTarget
         Target = $"{DistributionIdentifier}-{RuntimeIdentifier}";
     }
 
-    public DistributionTarget(string distributionIdentifier, string runtimeIdentifier, string frameworkTarget) : this(distributionIdentifier, runtimeIdentifier)
+    public DistributionTarget(string distributionIdentifier, string runtimeIdentifier, string frameworkTarget, string sourceIdentifier = null) : this(distributionIdentifier, runtimeIdentifier)
     {
         FrameworkTarget = frameworkTarget;
+        SourceIdentifier = sourceIdentifier ?? distributionIdentifier;
         Target = $"{DistributionIdentifier}-{FrameworkTarget}-{RuntimeIdentifier}";
     }
 
     public readonly string DistributionIdentifier;
     public readonly string RuntimeIdentifier;
     public readonly string FrameworkTarget;
+    public readonly string SourceIdentifier;
 
     public readonly string Arch;
     public readonly string Engine;

@@ -51,7 +51,9 @@ public class BuildContext : FrostingContext
         new("Unity.IL2CPP", "win-x64"),
         new("Unity.IL2CPP", "linux-x64"),
         new("Unity.IL2CPP", "macos-x64"),
+        new("NET.Framework", "win-x86", "net40", "NET.Framework-x86"),
         new("NET.Framework", "win-x64", "net40"),
+        new("NET.Framework", "win-x64", "net45"),
         new("NET.Framework", "win-x64", "net452"),
         new("NET.CoreCLR", "win-x64", "netcoreapp3.1"),
         new("NET.CoreCLR", "win-x64", "net6.0")
@@ -245,7 +247,7 @@ public sealed class MakeDistTask : FrostingTask<BuildContext>
 
             File.WriteAllText(targetDir.CombineWithFilePath("changelog.txt").FullPath, changelog);
 
-            var sourceDirectory = ctx.OutputDirectory.Combine(dist.DistributionIdentifier);
+            var sourceDirectory = ctx.OutputDirectory.Combine(dist.SourceIdentifier);
             if (dist.FrameworkTarget != null)
                 sourceDirectory = sourceDirectory.Combine(dist.FrameworkTarget);
 
